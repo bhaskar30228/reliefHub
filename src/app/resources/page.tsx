@@ -200,7 +200,6 @@ export default function ResourcesPage() {
 }
 
 // --- SUB-COMPONENTS ---
-
 const Header = ({ onAddResource }: { onAddResource: () => void }) => (
   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
     <div>
@@ -246,20 +245,24 @@ const FilterControls = ({
 }: FilterControlsProps) => (
   <div className="bg-white/60 backdrop-blur-lg rounded-2xl p-4 sm:p-6 shadow-lg border border-gray-200/80">
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      
+      {/* Search input FIXED */}
       <div className="md:col-span-1 relative">
         <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
         <input
           type="text"
           placeholder="Search by name or location..."
-          className="w-full pl-12 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+          className="w-full pl-12 pr-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
       </div>
+
+      {/* Type filter FIXED */}
       <select
         value={typeFilter}
         onChange={(e) => setTypeFilter(e.target.value)}
-        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
       >
         <option value="all">All Types</option>
         {resourceTypes.map((type) => (
@@ -268,10 +271,12 @@ const FilterControls = ({
           </option>
         ))}
       </select>
+
+      {/* Status filter FIXED */}
       <select
         value={statusFilter}
         onChange={(e) => setStatusFilter(e.target.value)}
-        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+        className="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
       >
         <option value="all">All Status</option>
         <option value="Active">Active</option>
@@ -454,38 +459,43 @@ const ResourceModal = ({
         {resource ? "Resource Details" : "Add New Resource"}
       </h2>
       <form className="space-y-4">
+
         <div>
           <label className="text-sm font-medium text-gray-700">Name</label>
           <input
             type="text"
             defaultValue={resource?.name || ""}
-            className="w-full mt-1 p-2 border border-gray-300 rounded-lg"
+            className="w-full mt-1 p-2 border border-gray-300 rounded-lg text-gray-900"
           />
         </div>
+
         <div>
           <label className="text-sm font-medium text-gray-700">Type</label>
           <input
             type="text"
             defaultValue={resource?.type || ""}
-            className="w-full mt-1 p-2 border border-gray-300 rounded-lg"
+            className="w-full mt-1 p-2 border border-gray-300 rounded-lg text-gray-900"
           />
         </div>
+
         <div>
           <label className="text-sm font-medium text-gray-700">Location</label>
           <input
             type="text"
             defaultValue={resource?.location || ""}
-            className="w-full mt-1 p-2 border border-gray-300 rounded-lg"
+            className="w-full mt-1 p-2 border border-gray-300 rounded-lg text-gray-900"
           />
         </div>
+
         <div>
           <label className="text-sm font-medium text-gray-700">Contact</label>
           <input
             type="text"
             defaultValue={resource?.contact || ""}
-            className="w-full mt-1 p-2 border border-gray-300 rounded-lg"
+            className="w-full mt-1 p-2 border border-gray-300 rounded-lg text-gray-900"
           />
         </div>
+
         <div className="pt-4 flex gap-3">
           <button
             type="submit"

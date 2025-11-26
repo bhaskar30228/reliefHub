@@ -53,7 +53,7 @@ export interface NGO {
 
 
 // --- NAVBAR COMPONENT ---
-const Navbar: FC = () => {
+export const Navbar: FC = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     useEffect(() => {
