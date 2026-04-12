@@ -10,7 +10,7 @@ export async function connectDB() {
 
   try {
     await mongoose.connect(uri, {
-      dbName: "mineshe_project",  // DB CREATED HERE
+      dbName: "mineshe_project",
     });
 
     isConnected = true;

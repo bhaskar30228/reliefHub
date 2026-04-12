@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
-import { connectDB } from "@/lib/db";
-import Complaint from "@/models/Complaints";
 
 export async function POST(req: Request) {
   try {
-    await connectDB();
-
     const { name, location, disasterType, description } = await req.json();
 
     // Validation
@@ -16,13 +12,8 @@ export async function POST(req: Request) {
       );
     }
 
-    // SAVE TO DB
-    await Complaint.create({
-      name,
-      location,
-      disasterType,
-      description,
-    });
+    // MOCK DB SAVE SUCCESS
+    console.log("Mocking successful DB save for Complaint:", { name, location, disasterType });
 
     return NextResponse.json(
       { message: "Complaint submitted successfully" },

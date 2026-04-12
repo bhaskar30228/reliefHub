@@ -2,7 +2,6 @@
 
 import { useState, useMemo, ReactNode } from 'react';
 
-// --- SELF-CONTAINED SVG ICONS ---
 type IconProps = {
   size?: number;
   className?: string;
